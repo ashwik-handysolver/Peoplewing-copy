@@ -15,7 +15,7 @@ export type Row = Record<string, unknown>;
 type Data = { version: number; seededFor: string; tables: Record<string, Row[]>; files: Record<string, string> };
 
 const KEY = "peoplewing-demo-db";
-const VERSION = 1;
+const VERSION = 2;
 
 export function uuid(): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();

@@ -12,11 +12,31 @@ const P = {
   ravi: "00000000-0000-4000-a000-000000000004",
 };
 
+// Profile photos: free-licence stock photos from Unsplash (unsplash.com/license),
+// loaded from Unsplash when shown.
+const photo = (id: string) => `https://images.unsplash.com/${id}?w=400&h=400&fit=crop&crop=faces&auto=format&q=80`;
+
 const PEOPLE = [
-  { id: P.admin, email: "admin@peoplewing.test", name: "Asha Verma", role: "admin", title: "Founder & CEO", joined: "2023-01-09", dob: "1988-11-14", emp: "PW001", dept: "Leadership" },
-  { id: P.hr, email: "hr@peoplewing.test", name: "Nisha Kapoor", role: "hr", title: "HR Executive", joined: "2023-06-12", dob: "1993-03-22", emp: "PW002", dept: "People" },
-  { id: P.manager, email: "manager@peoplewing.test", name: "Vikram Rao", role: "manager", title: "Engineering Manager", joined: "2023-04-03", dob: "1990-12-02", emp: "PW003", dept: "Engineering" },
-  { id: P.ravi, email: "ravi@peoplewing.test", name: "Ravi Iyer", role: "employee", title: "Frontend Developer", joined: "2024-02-19", dob: "1996-07-30", emp: "PW004", dept: "Engineering" },
+  {
+    id: P.admin, email: "admin@peoplewing.test", name: "Asha Verma", role: "admin", title: "Founder & CEO", joined: "2023-01-09", dob: "1988-11-14", emp: "PW001", dept: "Leadership",
+    avatar: photo("photo-1758518729459-235dcaadc611"),
+    bio: "Started PeopleWing to build a workplace people actually look forward to. 12 years in product and operations before that. Weekend trekker, chai over coffee, always up for a book recommendation.",
+  },
+  {
+    id: P.hr, email: "hr@peoplewing.test", name: "Nisha Kapoor", role: "hr", title: "HR Executive", joined: "2023-06-12", dob: "1993-03-22", emp: "PW002", dept: "People",
+    avatar: photo("photo-1768221677463-191fc4e15690"),
+    bio: "Looks after hiring, onboarding and everything in between. Ask me about leave, payroll or the best momos near the office. Trained Kathak dancer and the organiser of every team celebration.",
+  },
+  {
+    id: P.manager, email: "manager@peoplewing.test", name: "Vikram Rao", role: "manager", title: "Engineering Manager", joined: "2023-04-03", dob: "1981-12-02", emp: "PW003", dept: "Engineering",
+    avatar: photo("photo-1742981365880-698cfb84492d"),
+    bio: "Leads the engineering team and keeps the sprints honest. 18 years of building software, from banking systems to mobile apps. Cricket on Sundays, carnatic music on the commute.",
+  },
+  {
+    id: P.ravi, email: "ravi@peoplewing.test", name: "Ravi Iyer", role: "employee", title: "Frontend Developer", joined: "2024-02-19", dob: "1996-07-30", emp: "PW004", dept: "Engineering",
+    avatar: photo("photo-1649433658557-54cf58577c68"),
+    bio: "Builds the screens you click on every day. React, TypeScript and a soft spot for smooth animations. From Kochi, loves filter coffee, football and taking apart old gadgets.",
+  },
 ] as const;
 
 export function demoAccounts() {
@@ -105,7 +125,7 @@ export function buildSeed(): Record<string, Row[]> {
     id: p.id, email: p.email, full_name: p.name, designation: p.title, position: p.title, employee_id: p.emp,
     joined_at: p.joined, date_of_birth: p.dob, department_id: deptIds[p.dept], phone: `+91 90000 0${p.emp.slice(2)}`,
     city: "Gurugram", state: "Haryana", country: "India", pincode: "122003", address_line1: `${10 + Number(p.emp.slice(2))}, Palm Residency`, address_line2: "Sector 44",
-    bio: "", avatar_url: null, is_active: true, is_on_probation: false, can_create_goals: p.role === "admin" || p.role === "manager",
+    bio: p.bio, avatar_url: p.avatar, is_active: true, is_on_probation: false, can_create_goals: p.role === "admin" || p.role === "manager",
     bank_name: "HDFC Bank", bank_account_number: `5010000000${p.emp.slice(2)}`, bank_ifsc: "HDFC0000001", pan: `ABCDE1${p.emp.slice(2)}F`,
     uan_number: `1000000000${p.emp.slice(3)}`, pf_number: `HR/GGN/00${p.emp.slice(2)}`, esi_ip_number: null,
     notice_period_days: 30, last_working_day: null, resignation_date: null, exit_reason: null, probation_end_date: null,
