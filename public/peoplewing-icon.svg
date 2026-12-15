@@ -1,0 +1,207 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+
+    <!-- rounded square clip -->
+    <clipPath id="iconClip">
+      <rect width="1024" height="1024" rx="230"/>
+    </clipPath>
+
+    <!-- base lavender background -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ede8ff"/>
+      <stop offset="100%" stop-color="#f5eeff"/>
+    </linearGradient>
+
+    <!-- ambient purple-pink overlay -->
+    <linearGradient id="ambientGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0.12"/>
+    </linearGradient>
+
+    <!-- top-left orb (purple) -->
+    <radialGradient id="orb1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- bottom-left orb (pink) -->
+    <radialGradient id="orb2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- bottom-right orb (violet) -->
+    <radialGradient id="orb3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- inner halo behind mark -->
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"  stop-color="#7c3aed" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#ec4899" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- glass frosted layer -->
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="55%"  stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <!-- top face (3D lighting — bright) -->
+    <linearGradient id="topFace" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- left face (3D lighting) -->
+    <linearGradient id="leftFace" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- bottom shadow (3D depth) -->
+    <linearGradient id="bottomShadow" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%"   stop-color="#3c0a78" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#3c0a78" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- dark bottom-right inner shadow -->
+    <linearGradient id="innerShadow" x1="38%" y1="38%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#3c0a78" stop-opacity="0.16"/>
+    </linearGradient>
+
+    <!-- mark gradient -->
+    <linearGradient id="markGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+
+    <!-- mark extrusion shadow colour -->
+    <linearGradient id="extrudeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </linearGradient>
+
+    <!-- blur filters for orbs -->
+    <filter id="blurOrb1" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="55"/>
+    </filter>
+    <filter id="blurOrb2" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="55"/>
+    </filter>
+    <filter id="blurOrb3" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="45"/>
+    </filter>
+    <filter id="blurHalo" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="48"/>
+    </filter>
+
+    <!-- grain noise texture -->
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feBlend in="SourceGraphic" in2="grayNoise" mode="overlay" result="blended"/>
+      <feComposite in="blended" in2="SourceGraphic" operator="in"/>
+    </filter>
+
+    <!-- mark drop shadow -->
+    <filter id="markShadow" x="-40%" y="-40%" width="200%" height="200%">
+      <feDropShadow dx="8" dy="48" stdDeviation="56" flood-color="#6d28d9" flood-opacity="0.50"/>
+      <feDropShadow dx="-8" dy="-8" stdDeviation="16" flood-color="#ffffff" flood-opacity="0.40"/>
+    </filter>
+
+  </defs>
+
+  <!-- ── BACKGROUND ── -->
+  <rect width="1024" height="1024" rx="230" fill="url(#bgGrad)"/>
+
+  <g clip-path="url(#iconClip)">
+
+    <!-- ambient gradient overlay -->
+    <rect width="1024" height="1024" fill="url(#ambientGrad)"/>
+
+    <!-- orb 1 — top-right purple -->
+    <ellipse cx="870" cy="120" rx="380" ry="320" fill="url(#orb1)" filter="url(#blurOrb1)"/>
+
+    <!-- orb 2 — bottom-left pink -->
+    <ellipse cx="130" cy="900" rx="340" ry="280" fill="url(#orb2)" filter="url(#blurOrb2)"/>
+
+    <!-- orb 3 — bottom-right violet -->
+    <ellipse cx="870" cy="820" rx="280" ry="260" fill="url(#orb3)" filter="url(#blurOrb3)"/>
+
+    <!-- inner halo behind mark -->
+    <ellipse cx="360" cy="420" rx="340" ry="340" fill="url(#halo)" filter="url(#blurHalo)"/>
+
+    <!-- 3D inner shadow (dark bottom-right) -->
+    <rect width="1024" height="1024" fill="url(#innerShadow)"/>
+
+    <!-- frosted glass layer -->
+    <rect width="1024" height="1024" fill="url(#glassGrad)" opacity="1"/>
+
+    <!-- grain texture -->
+    <rect width="1024" height="1024" fill="#888888" filter="url(#grain)" opacity="0.13"/>
+
+    <!-- 3D: top face light -->
+    <rect width="1024" height="530" fill="url(#topFace)"/>
+
+    <!-- 3D: left face light -->
+    <rect width="290" y="82" height="860" fill="url(#leftFace)"/>
+
+    <!-- 3D: bottom shadow -->
+    <rect y="710" width="1024" height="314" fill="url(#bottomShadow)"/>
+
+    <!-- ── MARK ── -->
+    <g filter="url(#markShadow)">
+
+      <!-- extrusion layer 1 (deepest) -->
+      <g opacity="0.22" transform="translate(26,52)">
+        <circle cx="310" cy="240" r="128" fill="#4c1d95"/>
+        <path d="M310 368 Q680 256 820 48 Q700 440 310 560 Z" fill="#4c1d95"/>
+        <path d="M310 560 Q244 704 310 808 Q394 704 488 560 Q400 560 310 560 Z" fill="#4c1d95"/>
+      </g>
+
+      <!-- extrusion layer 2 -->
+      <g opacity="0.13" transform="translate(13,26)">
+        <circle cx="310" cy="240" r="128" fill="#6d28d9"/>
+        <path d="M310 368 Q680 256 820 48 Q700 440 310 560 Z" fill="#6d28d9"/>
+        <path d="M310 560 Q244 704 310 808 Q394 704 488 560 Q400 560 310 560 Z" fill="#6d28d9"/>
+      </g>
+
+      <!-- main mark -->
+      <circle cx="310" cy="240" r="128" fill="url(#markGrad)"/>
+
+      <!-- sphere top-left highlight -->
+      <circle cx="258" cy="180" r="55" fill="#ffffff" opacity="0.32"/>
+      <!-- sphere specular -->
+      <circle cx="238" cy="158" r="23" fill="#ffffff" opacity="0.55"/>
+
+      <!-- wing sweep -->
+      <path d="M310 368 Q680 256 820 48 Q700 440 310 560 Z" fill="url(#markGrad)" opacity="0.95"/>
+
+      <!-- wing surface highlight -->
+      <path d="M350 372 Q590 296 740 128 Q670 348 350 448 Z" fill="#ffffff" opacity="0.25"/>
+
+      <!-- wing edge shimmer -->
+      <path d="M310 368 Q460 328 580 240" stroke="#ffffff" stroke-width="10" fill="none" opacity="0.38" stroke-linecap="round"/>
+
+      <!-- tail -->
+      <path d="M310 560 Q244 704 310 808 Q394 704 488 560 Q400 560 310 560 Z" fill="url(#markGrad)" opacity="0.50"/>
+
+    </g>
+
+  </g>
+
+  <!-- ── BORDER HIGHLIGHTS (outside clip so full rect shows) ── -->
+  <rect width="1024" height="1024" rx="230" fill="none"
+    stroke="#ffffff" stroke-width="18"
+    stroke-opacity="0"
+    paint-order="stroke"/>
+  <!-- top border bright -->
+  <rect width="1024" height="1024" rx="230" fill="none"
+    stroke="url(#topFace)" stroke-width="14" opacity="0.82"/>
+
+</svg>
